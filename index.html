@@ -1,108 +1,306 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Borton — AI systems, privacy research, and open-source engineering portfolio.">
-<meta name="theme-color" content="#0b1220">
-<title>Borton | AI Systems & Privacy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余子安 Zi-An Yu | AI、軟體工程、量化</title>
+<meta name="description" content="余子安（Borton），臺大工程科學及海洋工程學系大四。vLLM 開源貢獻者、軟體工程實習生，研究 AI agent 隱私。正在找 AI、軟體工程與量化相關職位。">
+<meta name="author" content="余子安 Zi-An Yu">
+<meta name="theme-color" content="#ffd93b">
+<link rel="canonical" href="https://ntu-b12505041.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://ntu-b12505041.github.io/">
+<meta property="og:title" content="余子安 Zi-An Yu">
+<meta property="og:description" content="平均分數很好看時，我去找它漏掉的錯。AI、軟體工程、量化。">
+<meta property="og:image" content="https://ntu-b12505041.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
+<script>
+// Pick the language before first paint: ?lang= wins, then the last choice, then the browser.
+(function(){var l=new URLSearchParams(location.search).get('lang');
+try{l=l||localStorage.getItem('borton-lang')}catch(e){}
+if(!l)l=/^zh/i.test(navigator.language||'zh')?'zh':'en';
+if(l==='en'){document.documentElement.classList.add('en');document.documentElement.lang='en'}})();
+</script>
 <script src="./script.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="nav wrap">
-<a class="brand" href="#home"><span class="logo">B<span>.</span></span><span>Borton</span></a>
-<nav aria-label="主選單"><a href="#projects" data-en="Projects">作品</a><a href="#research" data-en="Research">研究</a><a href="#about" data-en="About">關於我</a><a href="#blog" data-en="Notes">筆記</a></nav>
-<div class="nav-actions"><button id="lang" aria-label="Switch language">EN</button><a class="github-nav" href="https://github.com/ntu-b12505041" aria-label="GitHub">GitHub ↗</a></div>
-</div></header>
+<a class="skip" href="#main"><span class="zh">跳到主要內容</span><span class="en">Skip to content</span></a>
+
+<header class="top wrap">
+  <a class="name" href="#top">余子安 <span>Zi-An Yu</span></a>
+  <nav>
+    <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
+    <a href="#research"><span class="zh">研究</span><span class="en">Research</span></a>
+    <a href="#experience"><span class="zh">經歷</span><span class="en">Experience</span></a>
+    <a href="#contact"><span class="zh">聯絡</span><span class="en">Contact</span></a>
+  </nav>
+  <button id="lang" type="button"><span class="zh" lang="en">English</span><span class="en" lang="zh-Hant">中文</span></button>
+</header>
+
 <main id="main">
-<section id="home" class="hero wrap">
-<div class="hero-text">
-<p class="eyebrow"><span class="status"></span> <span data-en="TAIPEI, TAIWAN · ENGINEERING STUDENT">TAIPEI, TAIWAN · 工程科學學生</span></p>
-<h1 data-en="Building AI systems&lt;br&gt;that earn &lt;em&gt;trust.&lt;/em&gt;" data-html>讓 AI 系統<br>值得 <em>信任。</em></h1>
-<p class="hero-intro" data-en="Hi, I'm Borton. An engineering student at National Taiwan University, open-source contributor to vLLM, and undergraduate researcher exploring privacy in AI agents. I care about making intelligent systems reliable, testable, and safe to use.">我是 Borton，臺大工程科學及海洋工程學系學生、vLLM 開源貢獻者，目前探索 AI Agent 隱私。比起只讓模型跑起來，我更關心怎麼讓智慧系統可靠、可驗證，也值得使用者信任。</p>
-<div class="tags"><span>AI Systems</span><span>Agent Privacy</span><span>Open Source</span></div>
-<div class="hero-actions"><a class="button primary" href="#projects" data-en="Explore my work ↘">探索作品 ↘</a><a class="button secondary" href="https://github.com/ntu-b12505041">GitHub ↗</a></div>
-</div>
-<div class="hero-art" aria-label="Conceptual diagram: trustworthy AI systems">
-<div class="art-top"><span>01 / SYSTEM OVERVIEW</span><span>PORTFOLIO · 2026</span></div>
-<svg viewBox="0 0 480 348" role="img" aria-label="User request passes through an agent to external tools with a privacy boundary">
-<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#263c50" stroke-width=".7"/></pattern><linearGradient id="node" x2="1" y2="1"><stop stop-color="#233a4c"/><stop offset="1" stop-color="#102132"/></linearGradient></defs>
-<rect x="0" y="0" width="480" height="348" fill="url(#grid)"/>
-<path d="M240 80V122M240 218V252M160 168H77V252M320 168H403V252" stroke="#56768b" fill="none" stroke-width="1.6" stroke-dasharray="5 5"/>
-<rect x="166" y="24" width="148" height="54" rx="10" fill="#152d3c" stroke="#577781"/><text x="240" y="46" text-anchor="middle" class="st">USER REQUEST</text><text x="240" y="63" text-anchor="middle" class="sm">task + context</text>
-<rect x="110" y="98" width="260" height="143" rx="18" stroke="#57d9bc" stroke-dasharray="6 5" fill="#163a3a" fill-opacity=".23"/><text x="125" y="115" class="sm accent">PRIVACY BOUNDARY</text>
-<rect x="162" y="131" width="156" height="78" rx="12" fill="url(#node)" stroke="#65dec7" stroke-width="1.4"/><circle cx="240" cy="148" r="4" fill="#65dec7"/><text x="240" y="174" text-anchor="middle" class="st">AI AGENT</text><text x="240" y="191" text-anchor="middle" class="sm">reason · decide · verify</text>
-<g fill="#172c3e" stroke="#446373"><rect x="18" y="255" width="118" height="55" rx="9"/><rect x="181" y="255" width="118" height="55" rx="9"/><rect x="344" y="255" width="118" height="55" rx="9"/></g>
-<g text-anchor="middle"><text x="77" y="278" class="st">TOOL A</text><text x="77" y="294" class="sm">search</text><text x="240" y="278" class="st">TOOL B</text><text x="240" y="294" class="sm">retrieve</text><text x="403" y="278" class="st">TOOL C</text><text x="403" y="294" class="sm">execute</text></g>
-</svg>
-<div class="art-bottom"><span><i></i> TRUST &amp; RELIABILITY</span><span data-en="Conceptual illustration">概念示意圖</span></div>
-</div>
+<section id="top" class="hero wrap">
+  <div class="intro">
+    <h1><span class="zh">平均分數很好看時，我去找它漏掉的錯。</span><span class="en">When the average looks good, I look for what it missed.</span></h1>
+    <p class="zh">我是余子安（Borton），臺大工程科學及海洋工程學系大四，預計 2027 年 6 月畢業。我做機器學習，也寫測試：vLLM 有兩個 PR 已合併，現在於美好證券實習，為開戶 App 寫自動化測試，並在臺大電機系做 AI agent 隱私專題。</p>
+    <p class="en">I'm Zi-An Yu (Borton), a senior in Engineering Science and Ocean Engineering at National Taiwan University, graduating in June 2027. I build machine learning models and the tests around them. Two of my pull requests are merged in vLLM, I intern on test automation for a brokerage app, and I research privacy in AI agents.</p>
+    <p class="seek"><span class="zh">正在找 AI、軟體工程與量化（Quant）相關職位。</span><span class="en">I'm looking for roles in AI, software engineering and quant.</span></p>
+    <p class="actions">
+      <a class="btn" href="#work"><span class="zh">看作品</span><span class="en">See the work</span></a>
+      <a href="mailto:yu89134529630@gmail.com"><span class="zh">寄信給我</span><span class="en">Email me</span></a>
+      <a href="https://github.com/ntu-b12505041">GitHub</a>
+    </p>
+  </div>
+
+  <figure class="demo" id="demo" data-layout="grouped">
+    <p class="ask"><span class="zh">右圖比左圖多一個點，找得到嗎？</span><span class="en">The right image has one extra dot. Can you find it?</span></p>
+    <div class="pair">
+      <svg viewBox="0 0 200 170" role="img" aria-label="8 dots">
+        <g class="grouped"><circle cx="22" cy="52" r="8"/><circle cx="58" cy="38" r="8"/><circle cx="30" cy="92" r="8"/><circle cx="64" cy="118" r="8"/><circle cx="136" cy="52" r="8"/><circle cx="172" cy="38" r="8"/><circle cx="144" cy="92" r="8"/><circle cx="178" cy="118" r="8"/></g>
+        <g class="scatter"><circle cx="26" cy="40" r="8"/><circle cx="74" cy="66" r="8"/><circle cx="40" cy="122" r="8"/><circle cx="98" cy="28" r="8"/><circle cx="112" cy="104" r="8"/><circle cx="144" cy="58" r="8"/><circle cx="178" cy="36" r="8"/><circle cx="170" cy="130" r="8"/></g>
+      </svg>
+      <svg viewBox="0 0 200 170" role="img" aria-label="9 dots">
+        <g class="grouped"><circle cx="22" cy="52" r="8"/><circle cx="58" cy="38" r="8"/><circle cx="30" cy="92" r="8"/><circle cx="64" cy="118" r="8"/><circle cx="136" cy="52" r="8"/><circle cx="172" cy="38" r="8"/><circle cx="144" cy="92" r="8"/><circle cx="178" cy="118" r="8"/><circle class="extra" cx="176" cy="78" r="8"/></g>
+        <g class="scatter"><circle cx="26" cy="40" r="8"/><circle cx="74" cy="66" r="8"/><circle cx="40" cy="122" r="8"/><circle cx="98" cy="28" r="8"/><circle cx="112" cy="104" r="8"/><circle cx="144" cy="58" r="8"/><circle cx="178" cy="36" r="8"/><circle cx="170" cy="130" r="8"/><circle class="extra" cx="72" cy="142" r="8"/></g>
+      </svg>
+    </div>
+    <div class="controls">
+      <button type="button" data-set="grouped" aria-pressed="true"><span class="zh">分成兩組</span><span class="en">Two groups</span></button>
+      <button type="button" data-set="scatter" aria-pressed="false"><span class="zh">隨意散布</span><span class="en">Scattered</span></button>
+      <button type="button" id="reveal" aria-pressed="false"><span class="zh">標出多的點</span><span class="en">Mark it</span></button>
+    </div>
+    <figcaption aria-live="polite">
+      <div class="grouped"><b>7.3%</b>
+        <p><span class="zh">點分成組時，Qwen3-VL-8B 看出這一點差別的比例（192 次中 14 次）。</span><span class="en">How often Qwen3-VL-8B registered the change when dots were grouped (14 of 192).</span></p></div>
+      <div class="scatter"><b>64.6%</b>
+        <p><span class="zh">點隨意散布時，同一個模型看出差別的比例（192 次中 124 次）。</span><span class="en">How often the same model registered the change when dots were scattered (124 of 192).</span></p></div>
+      <small><span class="zh">圖為示意，非實驗原圖。<a href="#counting">看完整實驗</a></span><span class="en">Illustration, not an original stimulus. <a href="#counting">Read the experiment</a></span></small>
+    </figcaption>
+  </figure>
 </section>
-<div class="metric-band"><div class="wrap metrics">
-<div><strong>2</strong><span data-en="Merged upstream vLLM PRs">vLLM 上游已合併 PR</span></div><div><strong>108</strong><span data-en="KV connector Python files type-checked">KV Connector 檔案型別檢查</span></div><div><strong>1,232</strong><span data-en="Local CPU tests passed in PR #63008">#63008 本機 CPU 測試通過</span></div><div><strong>94</strong><span data-en="Vibicle local backend tests passed">Vibicle 本機後端測試通過</span></div>
-</div></div>
-<section id="projects" class="section wrap">
-<div class="section-head"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 data-en="Work with evidence.">有實證的作品。</h2></div><p data-en="From upstream contributions to independent projects, each case study describes the problem, approach, and verification.">從開源貢獻到獨立開發，每個作品都交代問題、方法與驗證，而不只是列出技術名稱。</p></div>
-<div class="filter" aria-label="Project filters"><button class="active" data-filter="all" aria-pressed="true" data-en="All">全部</button><button data-filter="open" aria-pressed="false" data-en="Open source">開源</button><button data-filter="research" aria-pressed="false" data-en="Research">研究</button><button data-filter="software" aria-pressed="false" data-en="Software">軟體開發</button></div>
-<div class="project-grid">
-<article class="card featured" data-category="open">
-<div class="cardtop"><span class="badge good" data-en="Merged upstream">已合併上游</span><span class="index">01</span></div>
-<div class="card-icon code-icon">&lt;/&gt;</div><h3>vLLM · KV Connector</h3><p data-en="Improved type safety and regression coverage for an open-source LLM inference engine.">改善開源 LLM 推論引擎的 KV Connector 型別安全與回歸測試覆蓋。</p>
-<div class="mini-metrics"><span><b>108</b> files</span><span><b>0</b> MyPy errors</span><span><b>1,232</b> local passes</span></div>
-<details><summary data-en="Read case study">閱讀專案詳情</summary><div class="detail"><h4 data-en="Challenge">問題</h4><p data-en="The KV connector test directory was excluded from MyPy enforcement, and a regression test had been accidentally nested inside another test.">KV Connector 測試目錄尚未完整納入 MyPy 管理；一個回歸測試因巢狀定義而未被 pytest 收集。</p><h4 data-en="Approach & verification">做法與驗證</h4><p data-en="Fixed type errors, restored the MLA notification test, and compared local CPU runs against pinned upstream main: 1,232 passed, 3 skipped vs. 1,231 passed, 3 skipped. GPU-specific paths were not validated locally.">修正型別錯誤、恢復 MLA notification 測試，並與固定 upstream main 版本做本機 CPU 測試比較：1,232 通過、3 跳過，對照 1,231 通過、3 跳過。未在本機驗證 GPU 專屬路徑。</p></div></details>
-<div class="links"><a href="https://github.com/vllm-project/vllm/pull/63008">PR #63008 ↗</a><a href="https://github.com/vllm-project/vllm/pull/55901">PR #55901 ↗</a></div><div class="tech">Python · MyPy · pytest · LLM Infrastructure</div>
-</article>
-<article class="card" data-category="research">
-<div class="cardtop"><span class="badge" data-en="Ongoing research">研究中</span><span class="index">02</span></div><div class="card-icon">◎</div><h3>AI Agent Privacy</h3><p data-en="Can third-party tools infer unnecessary personal information from otherwise legitimate agent calls?">AI Agent 正常完成任務時，外部工具是否仍能從呼叫內容推知不必要的私人資訊？</p>
-<details><summary data-en="Read research overview">閱讀研究概述</summary><div class="detail"><h4 data-en="Research question">研究問題</h4><p data-en="Authorized tool calls can expose task context beyond what the tool needs. The research explores how to balance useful task completion and information minimization.">合法的工具呼叫仍可能傳出超出工具所需的任務上下文。本研究探索如何在維持任務完成度時減少不必要的資訊揭露。</p><h4 data-en="Evaluation focus">評估方向</h4><p data-en="Contrast task utility and exposure under different agent policies. Research is ongoing; no performance claims or unpublished results are presented here.">比較不同 Agent 策略下的任務效用與資訊暴露程度。研究尚在進行，這裡不對未發表結果做效能宣稱。</p></div></details><div class="links"><a href="#research" data-en="Research direction ↓">研究方向 ↓</a></div><div class="tech">AI Agents · Privacy · Evaluation</div>
-</article>
-<article class="card" data-category="software">
-<div class="cardtop"><span class="badge good" data-en="Independent project">獨立專案</span><span class="index">03</span></div><div class="card-icon">▤</div><h3>Vibicle</h3><p data-en="A used-car history and showcase platform with versioned maintenance records, authentication, and a tested API.">二手車履歷與展示平台：維修紀錄版本管理、帳號驗證、車輛展示與經測試的 API。</p>
-<div class="flow"><span>React</span><b>→</b><span>FastAPI</span><b>→</b><span>Postgres</span></div>
-<details><summary data-en="Read case study">閱讀專案詳情</summary><div class="detail"><h4 data-en="Design decision">設計決策</h4><p data-en="Instead of overwriting incorrect mileage records, append a correction so the original history and reason remain auditable.">不直接覆寫錯誤里程紀錄，而是新增更正版本，保留原始歷史及更正原因，使資料可追溯。</p><h4 data-en="Engineering scope">工程範圍</h4><p data-en="Requirements, relational schema, session-based authentication, API contracts, local automated testing, and deployment. Public demo data is synthetic.">從產品規格、關聯式資料庫、Session 登入驗證、API Contract、本機自動化測試到部署；公開展示採合成資料。</p></div></details><div class="links"><a href="https://github.com/ntu-b12505041/vibiclegood" data-en="Public repository ↗">公開程式碼 ↗</a><a href="https://github.com/ntu-b12505041/vibiclegood/blob/main/docs/SYSTEM_ARCHITECTURE.md" data-en="Architecture ↗">架構文件 ↗</a></div><div class="tech">React · TypeScript · FastAPI · PostgreSQL</div>
-</article>
-<article class="card" data-category="research">
-<div class="cardtop"><span class="badge" data-en="Academic project">課程研究</span><span class="index">04</span></div><div class="card-icon">◫</div><h3>Multimodal AI Evaluation</h3><p data-en="Evaluating vision-language models using metamorphic tests: when an image changes in a controlled manner, should the model's answer remain consistent?">用 Metamorphic Testing 評估視覺語言模型：圖片做可控變換後，模型的答案是否維持應有的一致性？</p><details><summary data-en="Read project overview">閱讀專案概述</summary><div class="detail"><p data-en="A course project exploring controlled visual variations, answer consistency and evaluation design. The focus is reliable measurement rather than a single benchmark score.">以可控的視覺變換、答案一致性及評測設計為核心的課程專案，重點在可靠量測而非單一排行榜分數。</p></div></details><div class="tech">VLM · Metamorphic Testing · Evaluation</div>
-</article>
-<article class="card" data-category="software">
-<div class="cardtop"><span class="badge" data-en="Applied ML">應用機器學習</span><span class="index">05</span></div><div class="card-icon">∿</div><h3>ECG Classification</h3><p data-en="Explored deep learning for physiological time series, from preprocessing and model evaluation to examining per-class trade-offs.">以深度學習處理生理時間序列，涵蓋資料前處理、模型評估與各類別表現差異分析。</p><details><summary data-en="Read project overview">閱讀專案概述</summary><div class="detail"><p data-en="Experience with one-dimensional residual networks and imbalanced classification taught me to treat per-class recall and validation as essential, not just aggregate accuracy.">透過一維殘差網路與不平衡分類的實作，理解不能只看整體準確率，也需要檢查各類別召回率與驗證設計。</p></div></details><div class="tech">Python · PyTorch · Time Series · Classification</div>
-</article>
-<article class="card" data-category="research">
-<div class="cardtop"><span class="badge" data-en="Team project">團隊專案</span><span class="index">06</span></div><div class="card-icon">↗</div><h3>Quantitative Trading Research</h3><p data-en="Explored time-series momentum across U.S. sector and Treasury ETFs, with portfolio-weighting and transaction-cost comparisons.">探討美國產業與美債 ETF 的時間序列動能，並比較投資組合權重方法與交易成本。</p><details><summary data-en="Read project overview">閱讀專案概述</summary><div class="detail"><p data-en="The group compared momentum signals, volatility-aware allocation and rebalancing rules. Historical backtests are not investment recommendations or guarantees of future performance.">團隊比較動能訊號、考量波動率的配置及再平衡規則。歷史回測不是投資建議，也不代表未來報酬。</p></div></details><div class="tech">Python · Time Series · Backtesting</div>
-</article>
-</div>
-<div class="contribution"><div><p class="eyebrow">OPEN SOURCE / UPSTREAM</p><h3 data-en="More contributions">更多開源貢獻</h3><p data-en="Open work is separate from merged changes. Follow each PR for its current status.">待審工作與已合併成果分開呈現；最新狀態請見 PR。</p></div><div class="pr-list">
-<a href="https://github.com/vllm-project/vllm/pull/65701"><span><b>#65701</b> Multichannel ASR duration filtering</span><span class="prstate" data-en="Open ↗">待合併 ↗</span></a>
-<a href="https://github.com/vllm-project/vllm/pull/73543"><span><b>#73543</b> Benchmark type diagnostics</span><span class="prstate" data-en="Open ↗">待合併 ↗</span></a>
-<a href="https://github.com/vllm-project/vllm/pull/78314"><span><b>#78314</b> FlexKV connector diagnostics</span><span class="prstate" data-en="Open ↗">待合併 ↗</span></a>
-</div></div>
+
+<section id="work" class="wrap">
+  <h2><span class="zh">作品</span><span class="en">Work</span></h2>
+
+  <article class="case" id="vllm">
+    <header>
+      <h3>vLLM</h3>
+      <p class="role"><span class="zh">開源貢獻，2026 年 9 月起。vLLM 是常用的大型語言模型推論引擎。</span><span class="en">Open-source contributor since September 2026. vLLM is a widely used engine for serving large language models.</span></p>
+      <ul class="links">
+        <li><a href="https://github.com/vllm-project/vllm/pull/63008">PR #63008</a> <span class="zh">已合併</span><span class="en">merged</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/55901">PR #55901</a> <span class="zh">已合併</span><span class="en">merged</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/65701">PR #65701</a> <span class="zh">審查中</span><span class="en">open</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/73543">PR #73543</a> <span class="zh">審查中</span><span class="en">open</span></li>
+        <li><a href="https://github.com/vllm-project/vllm/pull/78314">PR #78314</a> <span class="zh">審查中</span><span class="en">open</span></li>
+      </ul>
+    </header>
+    <div class="body">
+      <p class="finding"><span class="zh">測試全部通過，但有一個測試從來沒被執行。</span><span class="en">Every test passed, but one test had never run.</span></p>
+      <div class="figure tests" role="img" aria-label="1,231 passed before, 1,232 passed after">
+        <div><b>1,231</b><span class="zh">修改前通過</span><span class="en">passed before</span></div>
+        <div class="hit"><b>1,232</b><span class="zh">修改後通過</span><span class="en">passed after</span></div>
+      </div>
+      <dl>
+        <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+        <dd><span class="zh">KV connector 負責在機器之間搬移模型的中間結果。它的測試目錄沒有納入型別檢查，其中一個回歸測試又被誤寫在另一個函式裡，pytest 收集不到。</span><span class="en">KV connectors move a model's intermediate results between machines. Their test directory was excluded from type checking, and one regression test was nested inside another function, so pytest never collected it.</span></dd>
+        <dt><span class="zh">做法</span><span class="en">What I did</span></dt>
+        <dd><span class="zh">修完型別錯誤，讓 108 個 Python 檔案納入 MyPy 並達到零錯誤，再把漏掉的測試移回正確位置。之後故意改壞程式，確認這個測試真的會失敗。</span><span class="en">I fixed the type errors so that 108 Python files pass MyPy with zero errors, and moved the lost test back where pytest finds it. Then I broke the code on purpose to confirm the test fails.</span></dd>
+        <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+        <dd><span class="zh">以上是本機 CPU 測試，前後各跳過 3 項。GPU 專屬路徑沒有在本機驗證。</span><span class="en">These are local CPU runs, with 3 tests skipped both times. I did not verify GPU-only paths locally.</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="case" id="counting">
+    <header>
+      <h3><span class="zh">視覺語言模型的計數實驗</span><span class="en">Counting in vision-language models</span></h3>
+      <p class="role"><span class="zh">多模態人工智慧課程專題，四人團隊，2026 年 9 月至 12 月。我負責對照實驗設計與統計分析。</span><span class="en">Course project in a team of four, September to December 2026. I designed the controlled experiments and ran the statistics.</span></p>
+    </header>
+    <div class="body">
+      <p class="finding"><span class="zh">點一旦分成組，模型就幾乎看不出多一個或少一個。</span><span class="en">Once dots form groups, the model barely notices one being added or removed.</span></p>
+      <div class="figure bars">
+        <p><span class="zh">第二個實驗：分組圖片換一種問法，答案跟著正確加減一的比例</span><span class="en">Second experiment, grouped images only: answers that moved by exactly one, as they should</span></p>
+        <div><span class="zh">直接問總數</span><span class="en">Ask for the total</span><i style="--v:6.8%"></i><b>6.8%</b></div>
+        <div class="hit"><span class="zh">先逐組數再加總</span><span class="en">Count each group, then add</span><i style="--v:59.9%"></i><b>59.9%</b></div>
+      </div>
+      <dl>
+        <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+        <dd><span class="zh">只看單張圖答對幾題，看不出模型能不能發現變化。例如盤點貨架時少了一格。</span><span class="en">Accuracy on single images does not show whether a model notices a change, such as one empty slot on a shelf.</span></dd>
+        <dt><span class="zh">做法</span><span class="en">What we did</span></dt>
+        <dd><span class="zh">團隊用成對圖片測試 5 款模型，每對只差一個點，其餘完全相同，並用散布的點當對照組。在 Qwen3-VL-8B 上，跟對的比例從散布的 64.6% 掉到分組的 7.3%。第二個實驗再比較 4 種提示。</span><span class="en">The team tested five models on image pairs that differ by a single dot, with scattered dots as the control. On Qwen3-VL-8B, correct tracking fell from 64.6% when scattered to 7.3% when grouped. A second experiment compared four prompts.</span></dd>
+        <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+        <dd><span class="zh">圖片是合成的點，數量也少。一般的「逐步思考」提示也有相近的準確率，因此還不能說進步來自分組計數本身。</span><span class="en">The images are synthetic and the counts small. A generic step-by-step prompt reached similar accuracy, so we cannot yet credit the gain to counting by group.</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="case" id="aml">
+    <header>
+      <h3><span class="zh">跨銀行洗錢偵測</span><span class="en">Cross-bank money laundering detection</span></h3>
+      <p class="role"><span class="zh">經濟部價創計畫，臺大資工系共識實驗室研究助理，2025 年 12 月至 2026 年 10 月。</span><span class="en">Research assistant, Consensus Lab, NTU Computer Science, December 2025 to October 2026. Funded by the Ministry of Economic Affairs.</span></p>
+    </header>
+    <div class="body">
+      <p class="finding"><span class="zh">拿掉近九成特徵，F1 只少 0.7 個百分點。</span><span class="en">Dropping almost 90% of the features cost 0.7 points of F1.</span></p>
+      <div class="figure bars">
+        <p><span class="zh">模型使用的特徵數，以及對應的 F1</span><span class="en">Features used by the model, and the resulting F1</span></p>
+        <div><span class="zh">793 項特徵</span><span class="en">793 features</span><i style="--v:100%"></i><b>0.7654</b></div>
+        <div class="hit"><span class="zh">91 項特徵</span><span class="en">91 features</span><i style="--v:11.5%"></i><b>0.7582</b></div>
+      </div>
+      <dl>
+        <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+        <dd><span class="zh">贓款常被拆到多家銀行，但銀行不能交換客戶資料。計畫用假名拼接跨行交易，金額則以全同態加密（資料加密後仍可運算）計分。這種運算很貴，特徵越少越好。</span><span class="en">Illicit funds are split across banks that cannot share customer data. The project links transactions under pseudonyms and scores amounts with fully homomorphic encryption, which computes on data while it stays encrypted. That is expensive, so fewer features matter.</span></dd>
+        <dt><span class="zh">做法</span><span class="en">What I did</span></dt>
+        <dd><span class="zh">我用三種重要性指標（MDI、TreeSHAP、Permutation）篩選特徵。另外把比特幣地址的六分類改成專門偵測混幣服務，測試 F1 達 90.98%，協助團隊通過查核點。</span><span class="en">I ranked features with three importance measures (MDI, TreeSHAP and permutation). Separately, I turned a six-class Bitcoin address model into a dedicated mixer detector that reached a test F1 of 90.98% and helped the team pass a project checkpoint.</span></dd>
+        <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+        <dd><span class="zh">兩個 F1 來自不同任務，不能互相比較。90.98% 是明文測試的結果，不是加密推論的成績。</span><span class="en">The two F1 results come from different tasks and are not comparable. The 90.98% was measured on plaintext, not under encryption.</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="case" id="quant">
+    <header>
+      <h3><span class="zh">高頻金融資料預測</span><span class="en">High-frequency price prediction</span></h3>
+      <p class="role"><span class="zh">量化交易公司威旭資訊（VICI Holdings）的 Workshop 甄選題，2026 年 5 月。獨力完成並獲選。</span><span class="en">Entry challenge for a workshop at VICI Holdings, a quantitative trading firm, May 2026. Solo work, and I was selected.</span></p>
+    </header>
+    <div class="body">
+      <p class="finding"><span class="zh">三個深度學習模型，都輸給一個樹模型。</span><span class="en">Three deep learning models all lost to a tree model.</span></p>
+      <div class="figure tests">
+        <div><b>0.9153</b><span class="zh">直接猜平均值的誤差（MSE）</span><span class="en">error (MSE) when guessing the mean</span></div>
+        <div class="hit"><b>0.8812</b><span class="zh">LightGBM 的誤差，低 3.7%</span><span class="en">error with LightGBM, 3.7% lower</span></div>
+      </div>
+      <dl>
+        <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+        <dd><span class="zh">用 11 萬筆匿名高頻資料預測價格變動。金融資料雜訊很大，也容易不小心用未來的資訊預測過去，讓分數虛高。</span><span class="en">Predict price moves from 110,000 anonymized high-frequency rows. Financial data is noisy, and it is easy to leak future information into the past and inflate the score.</span></dd>
+        <dt><span class="zh">做法</span><span class="en">What I did</span></dt>
+        <dd><span class="zh">依日期先後切分訓練與驗證資料，加入滾動統計特徵，再比較 Elastic Net、LightGBM 與三種深度學習模型，並以「直接猜平均值」當基準。</span><span class="en">I split training and validation by date, added rolling statistics, and compared Elastic Net, LightGBM and three deep learning models against a guess-the-mean baseline.</span></dd>
+        <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+        <dd><span class="zh">驗證資料也用來挑模型，所以這不是獨立測試的成績，也不代表交易獲利。</span><span class="en">The validation data also guided model selection, so this is not an independent test score, nor a trading return.</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <article class="case" id="vibicle">
+    <header>
+      <h3>Vibicle</h3>
+      <p class="role"><span class="zh">二手車履歷平台，個人專案，2026 年。從規格、資料庫、API 做到部署，展示網站已關閉。</span><span class="en">A used-car history platform, built solo in 2026, from specification and database to API and deployment. The demo site is now offline.</span></p>
+      <ul class="links">
+        <li><a href="https://github.com/ntu-b12505041/vibiclegood"><span class="zh">程式碼</span><span class="en">Source code</span></a></li>
+        <li><a href="https://github.com/ntu-b12505041/vibiclegood/blob/main/docs/SYSTEM_ARCHITECTURE.md"><span class="zh">架構文件</span><span class="en">Architecture</span></a></li>
+        <li><a href="https://github.com/ntu-b12505041/vibiclegood/blob/main/docs/FINAL_VERIFICATION.md"><span class="zh">驗收紀錄</span><span class="en">Acceptance record</span></a></li>
+      </ul>
+    </header>
+    <div class="body split">
+      <div>
+        <p class="finding"><span class="zh">里程打錯可以更正，但打錯的那筆不會消失。</span><span class="en">You can correct a mileage entry, but the mistake stays on record.</span></p>
+        <dl>
+          <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+          <dd><span class="zh">買二手車最怕里程被改過。如果更正會直接蓋掉舊資料，買家就看不出來。</span><span class="en">Used-car buyers worry about altered mileage. If a correction overwrites the old value, they can never tell.</span></dd>
+          <dt><span class="zh">做法</span><span class="en">What I did</span></dt>
+          <dd><span class="zh">更正會新增一個版本，並保留原始紀錄與理由。後端用 FastAPI 與 PostgreSQL，前端用 React 與 TypeScript，以 Docker 部署。登入狀態存在伺服器端，登出後舊憑證立即失效。</span><span class="en">A correction adds a version and keeps the original with the reason. FastAPI and PostgreSQL on the back end, React and TypeScript on the front, deployed with Docker. Sessions live on the server, so logging out kills the old credential at once.</span></dd>
+          <dt><span class="zh">驗證</span><span class="en">Checks</span></dt>
+          <dd><span class="zh">94 項後端測試通過，71 項驗收條件逐條留有本機驗證紀錄。</span><span class="en">94 back-end tests pass, and each of the 71 acceptance criteria has a local verification record.</span></dd>
+          <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+          <dd><span class="zh">展示資料是合成的。維修紀錄由車主自行申報，沒有機構驗證。</span><span class="en">Demo data is synthetic. Owners report their own records, with no third-party verification.</span></dd>
+        </dl>
+      </div>
+      <img src="./assets/vibicle-history.png" width="308" height="745" alt="Vibicle 車輛履歷：版本 1 的 900,000 公里已被取代，版本 2 為 70,000 公里 / Vibicle history: version 1 at 900,000 km superseded by version 2 at 70,000 km">
+    </div>
+  </article>
+
+  <article class="case" id="ecg">
+    <header>
+      <h3><span class="zh">心電圖三分類</span><span class="en">Three-class ECG model</span></h3>
+      <p class="role"><span class="zh">巨量移動科技，機器學習實習，2026 年 7 月至 9 月。獨立負責。</span><span class="en">Machine learning intern at Big Data Mobile Company, July to September 2026. I owned this task.</span></p>
+    </header>
+    <div class="body">
+      <p class="finding"><span class="zh">整體準確率上升，漏掉的病人反而變多。</span><span class="en">Accuracy went up, and the model missed more patients.</span></p>
+      <dl>
+        <dt><span class="zh">問題</span><span class="en">Problem</span></dt>
+        <dd><span class="zh">有一型心肌梗塞（NSTEMI）在心電圖上沒有典型警訊，最容易漏掉。公開資料集也沒有這一型的直接標註。</span><span class="en">One type of heart attack (NSTEMI) lacks the classic warning sign on an ECG, so it is the easiest to miss. Public data has no direct label for it.</span></dd>
+        <dt><span class="zh">做法</span><span class="en">What I did</span></dt>
+        <dd><span class="zh">把臨床判讀準則寫成可查核的標註規則，並針對左束支傳導阻滯另用修正版 Sgarbossa 準則。模型同時看原始波形與波形特徵。調整訓練後，我逐類比對錯誤，發現多對的是正常人，NSTEMI 卻漏得更多。</span><span class="en">I turned clinical reading criteria into auditable labeling rules, with the modified Sgarbossa criteria for left bundle branch block. The model reads raw waveforms and waveform features together. After retuning, I compared errors class by class: the gains were healthy people, while more NSTEMI cases slipped through.</span></dd>
+        <dt><span class="zh">限制</span><span class="en">Limits</span></dt>
+        <dd><span class="zh">標籤由規則推得，不是臨床確診，不能當作診斷效能。</span><span class="en">Labels come from rules, not confirmed diagnoses, so the results say nothing about clinical performance.</span></dd>
+      </dl>
+    </div>
+  </article>
+
+  <div class="more">
+    <h3><span class="zh">其他作品</span><span class="en">Also built</span></h3>
+    <ul>
+      <li><b>CarPassport</b> <span class="zh">Sui 區塊鏈上的二手車履歷，團隊專案。我主要寫 Move 智慧合約，獲臺大金融科技研究社 DApp 組第一名。</span><span class="en">Used-car records on the Sui blockchain, a team project. I mainly wrote the Move smart contracts. First place in the NTU FinTech club's DApp track.</span></li>
+      <li><b><span class="zh">樹莓派自駕車</span><span class="en">Raspberry Pi self-driving car</span></b> <span class="zh">課程專題，2026 年 2 月至 6 月。整合相機與馬達驅動，用 OpenCV 辨識地面路線。</span><span class="en">Course project, February to June 2026. Camera and motor control, with OpenCV reading the track on the floor.</span></li>
+      <li><b><span class="zh">ETF 動能策略回測</span><span class="en">ETF momentum backtest</span></b> <span class="zh">團隊專案。比較美國產業與美債 ETF 的權重方法與交易成本。</span><span class="en">Team project comparing weighting methods and trading costs across U.S. sector and Treasury ETFs.</span></li>
+    </ul>
+  </div>
 </section>
-<section id="research" class="research"><div class="wrap section">
-<div class="section-head"><div><p class="eyebrow">02 / RESEARCH DIRECTION</p><h2 data-en="Trust is a systems problem.">信任，是系統問題。</h2></div><p data-en="My interests connect privacy, reliable inference, and evaluation.">我關心隱私、可靠推論與系統化評估之間的交集。</p></div>
-<div class="research-grid"><div><span>01</span><h3 data-en="Agent privacy">Agent 隱私</h3><p data-en="Understand what tool calls reveal, and how to limit unnecessary exposure while preserving utility.">理解工具呼叫會揭露什麼，以及如何在保留效用的前提下降低不必要的揭露。</p></div><div><span>02</span><h3 data-en="AI infrastructure">AI 基礎設施</h3><p data-en="Explore inference engines, distributed execution, KV cache and the software layers that make AI practical.">探索推論引擎、分散式執行、KV Cache，以及支撐 AI 實際運行的軟體層。</p></div><div><span>03</span><h3 data-en="Testing & reliability">測試與可靠性</h3><p data-en="Build reproducible evaluation and regression tests that reveal failures, rather than hide them in averages.">建立可重現的評測與回歸測試，讓問題能被看見，而不是藏在平均值裡。</p></div></div>
-</div></section>
-<section id="about" class="section wrap">
-<div class="section-head"><div><p class="eyebrow">03 / ABOUT</p><h2 data-en="A little about me.">關於我。</h2></div><p data-en="From applied mathematics to engineering, with a growing interest in how systems work beneath the model.">從應用數學走向工程，逐漸把目光從模型本身延伸到支撐模型的系統。</p></div>
-<div class="about-grid"><div class="bio"><div class="monogram" aria-hidden="true">B<span>.</span></div><h3>Borton</h3><p data-en="I study Engineering Science and Ocean Engineering at National Taiwan University, in the electrical engineering track. My experiences span applied machine learning, privacy research, software development, and open-source engineering.">目前就讀國立臺灣大學工程科學及海洋工程學系電組。我的經驗橫跨機器學習應用、隱私研究、軟體開發和開源工程。</p><p data-en="Going forward, I want to combine AI knowledge with a strong foundation in systems software, operating systems and software reliability.">未來希望把 AI 知識與系統軟體、作業系統及軟體可靠性的扎實基礎結合，成為懂 AI 的系統軟體工程師。</p><a href="https://github.com/ntu-b12505041" data-en="Find me on GitHub ↗">在 GitHub 找到我 ↗</a></div>
-<div class="timeline"><h3 data-en="Experience & education">經歷與學習</h3>
-<div class="event"><span class="date">2026 – NOW</span><div><h4 data-en="Software engineering intern">軟體工程實習</h4><p data-en="Mobile application test engineering, API validation, and software reliability.">行動應用測試工程、API 驗證與軟體可靠性。</p></div></div>
-<div class="event"><span class="date">2026 – NOW</span><div><h4 data-en="Undergraduate AI privacy research">大學部 AI 隱私研究</h4><p data-en="Exploring privacy and evaluation in tool-using agents.">探索工具型 Agent 的隱私問題與評測。</p></div></div>
-<div class="event"><span class="date">2026</span><div><h4 data-en="AI internship & research assistance">AI 實習與研究助理</h4><p data-en="Applied machine learning for ECG and privacy-preserving computation.">ECG 機器學習與隱私保護運算相關研究。</p></div></div>
-<div class="event"><span class="date">EDUCATION</span><div><h4 data-en="National Taiwan University">國立臺灣大學</h4><p data-en="Engineering Science and Ocean Engineering · Electrical track">工程科學及海洋工程學系 · 電組</p></div></div>
-</div></div>
-<div class="skills"><h3 data-en="Technical toolbox">技術工具箱</h3><div><span>Languages</span><p>Python · C/C++ · TypeScript · SQL</p></div><div><span>AI &amp; ML</span><p>PyTorch · LLM/VLM · Agent Evaluation</p></div><div><span>Software</span><p>Git · Linux · pytest · MyPy · FastAPI · React · PostgreSQL</p></div></div>
+
+<section id="research" class="field">
+  <div class="wrap">
+    <h2><span class="zh">現在研究的問題</span><span class="en">What I'm researching now</span></h2>
+    <p class="big"><span class="zh">AI agent 替你辦事時，會不會把不必要的事也告訴外部工具？</span><span class="en">When an AI agent runs an errand for you, does it tell outside tools more than they need to know?</span></p>
+    <div class="cols">
+      <p><span class="zh">Agent 是能自己呼叫外部工具的 AI，例如搜尋或訂位。每次呼叫都會送出一些內容，對方可能從中猜出你的真正目的，即使呼叫本身完全合法。</span><span class="en">An agent is an AI that calls outside tools on its own, such as search or booking. Every call sends some text, and the receiver may infer your real purpose from it, even when the call is perfectly legitimate.</span></p>
+      <p><span class="zh">我用兩件事衡量一段資訊該不該送出：拿掉之後，對方少猜中多少？任務還能不能完成？兩者都要看，因為什麼都不說最隱私，卻也辦不成事。</span><span class="en">I judge each piece of information by two measures. If it is removed, how much less can the receiver infer? And can the task still be completed? Both matter: saying nothing is the most private choice, and the least useful.</span></p>
+      <p><span class="zh">2026 年 9 月起在臺大電機系簡翌教授的 Eli Lab 進行，目前還沒有可公開的結果。</span><span class="en">Ongoing since September 2026 at Eli Lab, NTU Electrical Engineering, advised by Prof. 簡翌. No public results yet.</span></p>
+    </div>
+  </div>
 </section>
-<section id="blog" class="section wrap">
-<div class="section-head"><div><p class="eyebrow">04 / ENGINEERING NOTES</p><h2 data-en="Notes from the work.">工程筆記。</h2></div><p data-en="Short technical notes grounded in the projects above.">以實際參與的作品為出發點，整理關鍵工程觀念。</p></div>
-<div class="notes">
-<details class="note"><summary><span class="note-type">OPEN SOURCE</span><span><b data-en="A passing suite can still miss a test.">全部測試通過，仍可能有測試沒被執行。</b><small data-en="Test discovery · 3 min">測試收集 · 3 分鐘</small></span><span class="plus">+</span></summary><div class="note-body"><p data-en="In vLLM PR #63008, a regression test was nested inside another function, so pytest did not collect it. Fixing test discovery was as important as fixing type diagnostics.">在 vLLM PR #63008 中，一個回歸測試因定義在另一個測試函式內，沒有被 pytest 收集。修復測試收集與修復型別診斷同樣重要。</p><p data-en="The useful comparison was not simply green versus red: run the same test selection on a pinned upstream revision and the patch, then compare outcomes and collected cases. The restored test accounted for exactly one additional passing case.">驗證不只是看紅燈或綠燈，而是把相同測試選集分別跑在固定的 upstream 版本與修正版本，對照結果和收集到的案例。恢復的測試對應恰好多一個通過案例。</p><a href="https://github.com/vllm-project/vllm/pull/63008" data-en="Read the original PR ↗">查看原始 PR ↗</a></div></details>
-<details class="note"><summary><span class="note-type">SYSTEM DESIGN</span><span><b data-en="Why corrections should preserve history.">為什麼更正資料不一定應該覆寫原紀錄？</b><small data-en="Auditability · 2 min">可追溯性 · 2 分鐘</small></span><span class="plus">+</span></summary><div class="note-body"><p data-en="A vehicle history platform must distinguish the current effective record from past versions. Appending a correction retains the original entry and the reason for the change.">車輛履歷平台需要區分目前有效的紀錄及過去版本。新增一筆更正可以保留原始輸入及修改理由。</p><p data-en="This design makes validation and auditability explicit. It also creates a clear test: after a correction, a subsequent mileage entry should be validated against the effective history, not stale values.">這讓驗證與稽核都具備清楚的規則，也產生可測試的條件：更正後新的里程應以有效版本為基準驗證，而不是使用已過時的值。</p><a href="https://github.com/ntu-b12505041/vibiclegood" data-en="Explore the architecture ↗">探索 Vibicle 架構 ↗</a></div></details>
-<details class="note"><summary><span class="note-type">AI PRIVACY</span><span><b data-en="Permission is not the same as minimization.">工具有權限，不代表需要知道所有資訊。</b><small data-en="Agent privacy · 2 min">Agent 隱私 · 2 分鐘</small></span><span class="plus">+</span></summary><div class="note-body"><p data-en="An agent may have permission to call an external service, but the service may not need every detail in the user's prompt. The question is which context is necessary for the task and which creates avoidable exposure.">Agent 即使被授權呼叫外部服務，服務也不一定需要知道使用者提示詞中的每一個細節。核心問題是哪些上下文對任務必要，哪些只是額外的資訊暴露。</p><p data-en="A meaningful evaluation should assess both utility and exposure: can the task still be completed, and how much private information can the external service infer? This remains an ongoing research direction.">有意義的評測需要同時考量效用與暴露：任務是否仍能完成，以及外部服務可以推知多少私人資訊？這是仍在探索的研究方向。</p></div></details>
-</div>
+
+<section id="experience" class="wrap">
+  <h2><span class="zh">經歷</span><span class="en">Experience</span></h2>
+  <ol class="jobs">
+    <li><time>2026.12 – <span class="zh">現在</span><span class="en">now</span></time><div><h3><span class="zh">美好證券，軟體工程實習生</span><span class="en">Software Engineer Intern, 美好證券 (securities firm)</span></h3><p><span class="zh">用 Python、pytest 與 Appium 建置開戶 App 的自動化測試，在 Android 實機上執行，已提交 65 個測試案例。測試資料由 API 直接建立，不必每次重跑前面的步驟。</span><span class="en">I build automated tests for the account-opening app with Python, pytest and Appium, running on real Android devices. 65 test cases submitted so far. Test data is created through the API, so runs skip the earlier steps.</span></p></div></li>
+    <li><time>2026.09 – <span class="zh">現在</span><span class="en">now</span></time><div><h3><span class="zh">臺大電機系 Eli Lab，大學部專題研究生</span><span class="en">Undergraduate researcher, Eli Lab, NTU Electrical Engineering</span></h3><p><span class="zh">AI agent 隱私，指導教授簡翌。</span><span class="en">Privacy in AI agents.</span></p></div></li>
+    <li><time>2026.07 – 2026.09</time><div><h3><span class="zh">巨量移動科技，機器學習實習生</span><span class="en">Machine Learning Intern, Big Data Mobile Company</span></h3><p><span class="zh">心電圖三分類。成果發表獲 UNEXT 見習生 Pitch 競賽最佳表達魅力獎。</span><span class="en">Three-class ECG model. My talk on it won a presentation award at the UNEXT intern pitch competition.</span></p></div></li>
+    <li><time>2025.12 – 2026.10</time><div><h3><span class="zh">臺大資工系共識實驗室，研究助理</span><span class="en">Research Assistant, Consensus Lab, NTU Computer Science</span></h3><p><span class="zh">隱私保護的跨銀行洗錢偵測。</span><span class="en">Privacy-preserving money laundering detection across banks.</span></p></div></li>
+    <li><time>2023.09 – 2027.06</time><div><h3><span class="zh">國立臺灣大學，工程科學及海洋工程學系</span><span class="en">National Taiwan University, B.S. in Engineering Science and Ocean Engineering</span></h3><p><span class="zh">機器學習、生成式人工智慧與機器學習導論（李宏毅）、C/C++ 程式設計、金融科技導論皆為 A+。2021 至 2022 年曾就讀中興大學應用數學系。</span><span class="en">A+ in Machine Learning, Introduction to Generative AI and Machine Learning, C/C++ Programming, and Introduction to FinTech. Studied applied mathematics at National Chung Hsing University from 2021 to 2022.</span></p></div></li>
+  </ol>
+
+  <div class="two">
+    <div>
+      <h3><span class="zh">教學與社群</span><span class="en">Teaching and community</span></h3>
+      <ul>
+        <li><span class="zh">臺大金融科技研究社幹部，量化交易讀書會組長</span><span class="en">NTU FinTech club officer, lead of the quantitative trading study group</span></li>
+        <li><span class="zh">臺大人工智慧應用社教學組幹部</span><span class="en">NTU AI Application club, teaching team</span></li>
+        <li><span class="zh">臺科大戀鏈資訊營智慧合約講師，2026 年 7 月</span><span class="en">Smart contract lecturer at an NTUST blockchain camp, July 2026</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3><span class="zh">常用工具</span><span class="en">Tools I use</span></h3>
+      <ul>
+        <li><span class="zh">語言：</span><span class="en">Languages: </span>Python, C/C++, Java, TypeScript, SQL, Move</li>
+        <li><span class="zh">機器學習：</span><span class="en">Machine learning: </span>PyTorch, scikit-learn, XGBoost, OpenCV</li>
+        <li><span class="zh">測試：</span><span class="en">Testing: </span>pytest, MyPy, Appium</li>
+        <li><span class="zh">開發與部署：</span><span class="en">Development: </span>FastAPI, React, PostgreSQL, Docker, Linux, Git</li>
+      </ul>
+    </div>
+  </div>
 </section>
-<section class="contact"><div class="wrap contact-inner"><div><p class="eyebrow">05 / CONNECT</p><h2 data-en="Let's build reliable systems.">一起打造可靠的系統。</h2><p data-en="Interested in AI systems, open source, and privacy research collaborations.">歡迎交流 AI 系統、開源工程與隱私研究。</p></div><a class="button primary" href="https://github.com/ntu-b12505041" data-en="Connect on GitHub ↗">GitHub 聯繫 ↗</a></div></section>
+
+<section id="notes" class="wrap">
+  <h2><span class="zh">工程筆記</span><span class="en">Engineering notes</span></h2>
+  <details><summary><span class="zh">全部測試通過，仍可能有測試沒被執行</span><span class="en">A passing suite can still miss a test</span></summary>
+    <p class="zh">在 vLLM PR #63008 中，一個回歸測試定義在另一個測試函式裡，所以 pytest 沒有收集到它。驗證時不能只看紅燈或綠燈，而是把同一組測試分別跑在固定的上游版本與修正版本，再對照收集到的案例。結果恰好多一個通過，就是那個被找回來的測試。</p>
+    <p class="en">In vLLM PR #63008, a regression test was defined inside another test function, so pytest never collected it. Green or red alone would not have shown that. I ran the same selection on a pinned upstream revision and on the patch, then compared the collected cases. Exactly one more test passed: the one we got back.</p></details>
+  <details><summary><span class="zh">更正資料時，為什麼不直接覆寫？</span><span class="en">Why not overwrite data when correcting it?</span></summary>
+    <p class="zh">車輛履歷要分得清「目前有效」與「過去寫過」的紀錄。新增一筆更正，可以保留原始輸入與修改理由。這也帶來一條可測試的規則：更正之後，新的里程要和目前有效的版本比較，而不是和已被取代的舊值比較。</p>
+    <p class="en">A vehicle history has to separate what is valid now from what was once written. Adding a correction keeps the original entry and the reason. It also gives a testable rule: after a correction, new mileage is checked against the version in force, not the value it replaced.</p></details>
+  <details><summary><span class="zh">工具有權限，不代表需要知道所有資訊</span><span class="en">Permission is not the same as need</span></summary>
+    <p class="zh">Agent 被授權呼叫某個服務，不代表那個服務需要知道使用者說過的每個細節。評估時要同時問兩件事：任務是否仍能完成，以及外部服務能推知多少私人資訊。只看其中一項，都會得到錯的結論。</p>
+    <p class="en">An agent may be allowed to call a service that has no need for every detail the user mentioned. An evaluation has to ask two things together: can the task still be completed, and how much private information can the service infer? Either one alone leads to the wrong conclusion.</p></details>
+</section>
 </main>
-<footer class="wrap"><span>© 2026 Borton</span><span data-en="Built for the open web · No tracking">開放網路 · 無追蹤</span><a href="#home" data-en="Back to top ↑">回到頂端 ↑</a></footer>
-</body></html>
+
+<footer id="contact" class="field">
+  <div class="wrap">
+    <h2><span class="zh">聯絡我</span><span class="en">Get in touch</span></h2>
+    <p class="big mail"><a href="mailto:yu89134529630@gmail.com">yu89134529630@gmail.com</a></p>
+    <p><a href="https://github.com/ntu-b12505041">github.com/ntu-b12505041</a></p>
+    <p class="fine"><span class="zh">2026 年 12 月更新。本站沒有追蹤程式。</span><span class="en">Updated December 2026. This site has no tracking.</span></p>
+  </div>
+</footer>
+</body>
+</html>
